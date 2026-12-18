@@ -1,0 +1,10 @@
+{
+  "name": "chessy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"dev":"vite --host 0.0.0.0", "build":"tsc -b && vite build", "preview":"vite preview --host 0.0.0.0", "android:sync":"npm run build && cap sync android", "android:open":"cap open android", "desktop:dev":"electron .", "desktop:build":"npm run build && electron-builder --win nsis"},
+  "dependencies": {"@capacitor/android":"^7.4.3", "@capacitor/core":"^7.4.3", "chess.js":"^1.4.0", "lucide-react":"^0.468.0", "react":"^18.3.1", "react-dom":"^18.3.1"},
+  "devDependencies": {"@capacitor/cli":"^7.4.3", "@types/react":"^18.3.18", "@types/react-dom":"^18.3.5", "@vitejs/plugin-react":"^4.3.4", "electron":"^33.2.1", "electron-builder":"^25.1.8", "typescript":"~5.6.2", "vite":"^6.0.5"},
+  "build": {"appId":"com.chessy.app", "productName":"Chessy", "files":["dist/**/*","electron.cjs"], "win":{"target":"nsis","artifactName":"Chessy-Setup-x64.exe"}, "directories":{"output":"release"}, "nsis":{"oneClick":false,"allowToChangeInstallationDirectory":true}}
+}
